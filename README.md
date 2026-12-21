@@ -89,6 +89,13 @@ budctl install --plan --no-prompt \
   --admin-email admin@example.com
 ```
 
+Extra environment variables for a Bud service go in the same overlay:
+`budctl install --env budapp.LOG_LEVEL=debug` writes
+`microservices.budapp.env.LOG_LEVEL` to `values/bud/values.<environment>.yaml`,
+as in `values/bud/values.example.yaml`. `global` instead of a service name sets
+the variable for every service, and `--env-secret` writes it to the
+SOPS-encrypted `secrets.<environment>.yaml`.
+
 The installer copies only its explicit allow-list of shared files into the
 target repository. Adding a customer overlay—or the illustrative `example`
 files—does not make budctl distribute it.

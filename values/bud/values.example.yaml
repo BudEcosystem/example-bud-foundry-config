@@ -17,6 +17,8 @@ ingress:
   isTraefik: true
 microservices:
   budapp:
+    env:
+      LOG_LEVEL: debug
     redirectFlow:
       clientsByHost:
         budadmin:
