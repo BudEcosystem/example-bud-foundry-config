@@ -17,19 +17,26 @@ apps/
 appsets/
 └── example.yaml       # illustrative rendered ApplicationSet
 values/
-├── argocd/          # common ArgoCD scheduling values
-├── bud/             # illustrative generated public Bud overlay
-├── cert-manager/    # common and self-signed CA profiles
-├── clickhouse/      # Bud databases and operator scheduling
-├── dapr/            # Dapr control-plane profile
-├── kafka/           # Bud user and operator scheduling
-├── keycloak/        # realm/client baseline and Bud theme
-├── kyverno/         # private-CA injection and controller scheduling
-├── mongodb/         # Bud/Novu database baseline
-├── opensandbox/     # OpenShift overrides
-├── postgres/        # Bud service databases and poolers
-├── seaweedfs/       # Bud buckets and S3 policy
-└── valkey/          # replication, persistence, keyspace notifications, OpenShift
+├── argocd/                    # common ArgoCD scheduling values
+├── bud/                       # illustrative generated public Bud overlay
+├── cert-manager/              # cert-manager operator and self-signed ingress shim
+├── cert-manager-resources/    # issuers, the self-signed CA and its bundles
+├── clickhouse/                # Bud databases (clickhouse-resources)
+├── clickhouse-operator/       # Altinity operator scheduling
+├── cnpg-system/               # CloudNativePG operator scheduling, OpenShift
+├── dapr/                      # Dapr control-plane profile
+├── kafka/                     # Bud user (strimzi-resources)
+├── keycloak/                  # realm/client baseline and Bud theme
+├── kyverno/                   # private-CA injection and controller scheduling
+├── mongodb/                   # Bud/Novu database baseline (psmdb-resources)
+├── opensandbox/               # OpenShift overrides
+├── postgres/                  # Bud service databases and poolers (cnpg-resources)
+├── psmdb-operator/            # Percona operator scheduling
+├── seaweedfs/                 # Bud buckets and S3 policy (seaweedfs-resources)
+├── seaweedfs-operator/        # SeaweedFS operator, webhook certificate
+├── strimzi-cluster-operator/  # Strimzi operator scheduling
+├── trust-manager/             # trust-manager scheduling
+└── valkey/                    # replication, persistence, keyspace notifications, OpenShift
 ```
 
 The `example` files are documentation, not installation input. They use a
@@ -40,6 +47,12 @@ empty placeholders in place of the secret files. During an installation, budctl 
 - `values/<component>/values.<environment>.yaml`;
 - SOPS-encrypted `values/<component>/secrets.<environment>.yaml`;
 - an environment-specific rule in `.sops.yaml`.
+
+Each data store and cert-manager is installed as its upstream operator
+chart plus a Bud `*-resources` chart from `registry.bud.studio/charts`, and
+the Keycloak operator from the upstream `keycloak-k8s-resources`
+kustomization. The resources Application keeps the component's name and Helm
+release.
 
 OpenSandbox is included by default. Self-signed and imported internal-CA
 installations automatically include Kyverno for CA trust injection. Public

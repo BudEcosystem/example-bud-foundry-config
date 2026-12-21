@@ -11,6 +11,9 @@ spec:
         elements:
           - name: argocd
             namespace: argocd
+            releaseName: argocd
+            gitPath: ""
+            manifests: false
             repoURL: registry.bud.studio/charts
             chart: argocd
             targetRevision: "0.1.1"
@@ -20,70 +23,167 @@ spec:
               - "$values/values/argocd/values.example.yaml"
           - name: dapr
             namespace: dapr-system
+            releaseName: dapr
+            gitPath: ""
+            manifests: false
             repoURL: https://dapr.github.io/helm-charts
             chart: dapr
             targetRevision: "1.19.1"
             valueFiles:
               - "$values/values/dapr/values.yaml"
+          - name: strimzi-cluster-operator
+            namespace: kafka
+            releaseName: strimzi-cluster-operator
+            gitPath: ""
+            manifests: false
+            repoURL: quay.io/strimzi-helm
+            chart: strimzi-kafka-operator
+            targetRevision: "1.4.0"
+            valueFiles:
+              - "$values/values/strimzi-cluster-operator/values.budruntime.yaml"
           - name: kafka
             namespace: kafka
+            releaseName: kafka
+            gitPath: ""
+            manifests: false
             repoURL: registry.bud.studio/charts
-            chart: kafka
-            targetRevision: "0.1.1"
+            chart: strimzi-resources
+            targetRevision: "0.2.2"
             valueFiles:
               - "example.minimal.yaml"
               - "$values/values/kafka/values.budruntime.yaml"
+          - name: psmdb-operator
+            namespace: mongodb
+            releaseName: psmdb-operator
+            gitPath: ""
+            manifests: false
+            repoURL: https://percona.github.io/percona-helm-charts
+            chart: psmdb-operator
+            targetRevision: "1.23.2"
+            valueFiles:
+              - "$values/values/psmdb-operator/values.budruntime.yaml"
           - name: mongodb
             namespace: mongodb
+            releaseName: mongodb
+            gitPath: ""
+            manifests: false
             repoURL: registry.bud.studio/charts
-            chart: mongodb
-            targetRevision: "0.1.1"
+            chart: psmdb-resources
+            targetRevision: "0.2.2"
             valueFiles:
               - "example.minimal.yaml"
               - "$values/values/mongodb/values.budruntime.yaml"
           - name: cert-manager
             namespace: cert-manager
-            repoURL: registry.bud.studio/charts
+            releaseName: cert-manager
+            gitPath: ""
+            manifests: false
+            repoURL: quay.io/jetstack/charts
             chart: cert-manager
-            targetRevision: "0.1.4"
+            targetRevision: "1.21.3"
             valueFiles:
               - "$values/values/cert-manager/values.budruntime.yaml"
+          - name: trust-manager
+            namespace: cert-manager
+            releaseName: cert-manager
+            gitPath: ""
+            manifests: false
+            repoURL: quay.io/jetstack/charts
+            chart: trust-manager
+            targetRevision: "0.26.0"
+            valueFiles:
+              - "$values/values/trust-manager/values.budruntime.yaml"
+          - name: cert-manager-resources
+            namespace: cert-manager
+            releaseName: cert-manager
+            gitPath: ""
+            manifests: false
+            repoURL: registry.bud.studio/charts
+            chart: cert-manager-resources
+            targetRevision: "0.2.0"
+            valueFiles:
+              - "$values/values/cert-manager-resources/values.budruntime.yaml"
           - name: kyverno
             namespace: kyverno
+            releaseName: kyverno
+            gitPath: ""
+            manifests: false
             repoURL: registry.bud.studio/charts
             chart: kyverno
             targetRevision: "0.0.5"
             valueFiles:
               - "$values/values/kyverno/values.inject-ca.yaml"
               - "$values/values/kyverno/values.budruntime.yaml"
+          - name: clickhouse-operator
+            namespace: clickhouse
+            releaseName: clickhouse-operator
+            gitPath: ""
+            manifests: false
+            repoURL: https://docs.altinity.com/clickhouse-operator
+            chart: altinity-clickhouse-operator
+            targetRevision: "0.28.0"
+            valueFiles:
+              - "$values/values/clickhouse-operator/values.budruntime.yaml"
           - name: clickhouse
             namespace: clickhouse
+            releaseName: clickhouse
+            gitPath: ""
+            manifests: false
             repoURL: registry.bud.studio/charts
-            chart: clickhouse
-            targetRevision: "0.1.2"
+            chart: clickhouse-resources
+            targetRevision: "0.2.1"
             valueFiles:
               - "example.minimal.yaml"
               - "$values/values/clickhouse/values.budruntime.yaml"
+          - name: cnpg-system
+            namespace: postgres
+            releaseName: postgres
+            gitPath: ""
+            manifests: false
+            repoURL: https://cloudnative-pg.github.io/charts
+            chart: cloudnative-pg
+            targetRevision: "0.30.0"
+            valueFiles:
+              - "$values/values/cnpg-system/values.budruntime.yaml"
           - name: postgres
             namespace: postgres
+            releaseName: postgres
+            gitPath: ""
+            manifests: false
             repoURL: registry.bud.studio/charts
-            chart: postgres
-            targetRevision: "0.1.1"
+            chart: cnpg-resources
+            targetRevision: "0.2.1"
             valueFiles:
               - "example.minimal.yaml"
               - "$values/values/postgres/values.budruntime.yaml"
               - "$values/values/postgres/values.minimal.budruntime.yaml"
+          - name: seaweedfs-operator
+            namespace: seaweedfs
+            releaseName: seaweedfs-operator
+            gitPath: ""
+            manifests: false
+            repoURL: https://seaweedfs.github.io/seaweedfs-operator
+            chart: seaweedfs-operator
+            targetRevision: "0.2.2"
+            valueFiles:
+              - "$values/values/seaweedfs-operator/values.budruntime.yaml"
           - name: seaweedfs
             namespace: seaweedfs
+            releaseName: seaweedfs
+            gitPath: ""
+            manifests: false
             repoURL: registry.bud.studio/charts
-            chart: seaweedfs
-            targetRevision: "0.1.2"
+            chart: seaweedfs-resources
+            targetRevision: "0.2.2"
             valueFiles:
               - "example.minimal.yaml"
               - "$values/values/seaweedfs/values.budruntime.yaml"
               - "$values/values/seaweedfs/values.example.yaml"
           - name: valkey
             namespace: valkey
+            releaseName: valkey
+            gitPath: ""
+            manifests: false
             repoURL: registry-1.docker.io/cloudpirates
             chart: valkey
             targetRevision: "0.26.1"
@@ -91,26 +191,43 @@ spec:
               - "$values/values/valkey/values.yaml"
               - "$values/values/valkey/values.minimal.yaml"
               - "$values/values/valkey/values.budruntime.yaml"
+          - name: keycloak-operator
+            namespace: keycloak
+            releaseName: keycloak-operator
+            gitPath: kubernetes
+            manifests: true
+            gitRepoURL: https://github.com/keycloak/keycloak-k8s-resources.git
+            gitRevision: "26.8.2"
+            valueFiles: []
           - name: keycloak
             namespace: keycloak
+            releaseName: keycloak
+            gitPath: ""
+            manifests: false
             repoURL: registry.bud.studio/charts
             chart: keycloak
-            targetRevision: "0.2.1"
+            targetRevision: "0.5.0"
             valueFiles:
               - "$values/values/keycloak/values.budruntime.yaml"
               - "$values/values/keycloak/values.example.yaml"
               - "$values/values/keycloak/secrets.example.yaml"
           - name: bud
             namespace: bud
+            releaseName: bud
+            gitPath: ""
+            manifests: false
             repoURL: registry.bud.studio/charts
             chart: bud
-            targetRevision: "1.4.0-next"
+            targetRevision: "1.5.1"
             valueFiles:
               - "example.minimal.yaml"
               - "$values/values/bud/values.example.yaml"
               - "$values/values/bud/secrets.example.yaml"
           - name: opensandbox
             namespace: opensandbox-system
+            releaseName: opensandbox
+            gitPath: ""
+            manifests: false
             repoURL: registry.bud.studio/charts
             chart: opensandbox
             targetRevision: "0.0.3"
@@ -134,13 +251,25 @@ spec:
   templatePatch: |
     spec:
       sources:
+        {{- if .gitPath }}
+        - repoURL: {{ .gitRepoURL | quote }}
+          targetRevision: {{ .gitRevision | quote }}
+          path: {{ .gitPath | quote }}
+          {{- if not .manifests }}
+          helm:
+            releaseName: {{ .releaseName | quote }}
+            valueFiles:
+              {{- .valueFiles | toYaml | nindent 12 }}
+          {{- end }}
+        {{- else }}
         - repoURL: {{ .repoURL | quote }}
           chart: {{ .chart | quote }}
           targetRevision: {{ .targetRevision | quote }}
           helm:
-            releaseName: "{{.name}}"
+            releaseName: {{ .releaseName | quote }}
             valueFiles:
               {{- .valueFiles | toYaml | nindent 12 }}
+        {{- end }}
         - repoURL: "https://github.com/example-org/bud-foundry-config.git"
           targetRevision: "main"
           ref: values
