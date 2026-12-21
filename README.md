@@ -27,9 +27,10 @@ values/
 ├── dapr/                      # Dapr control-plane profile
 ├── kafka/                     # Bud user (strimzi-resources)
 ├── keycloak/                  # realm/client baseline and Bud theme
-├── kyverno/                   # private-CA injection and controller scheduling
+├── kyverno/                   # Kyverno scheduling and OpenShift users
+├── kyverno-resources/         # the private-CA injection ClusterPolicy
 ├── mongodb/                   # Bud/Novu database baseline (psmdb-resources)
-├── opensandbox/               # OpenShift overrides
+├── opensandbox/               # OpenSandbox profile, minimal sizing, OpenShift
 ├── postgres/                  # Bud service databases and poolers (cnpg-resources)
 ├── psmdb-operator/            # Percona operator scheduling
 ├── seaweedfs/                 # Bud buckets and S3 policy (seaweedfs-resources)
@@ -48,10 +49,11 @@ empty placeholders in place of the secret files. During an installation, budctl 
 - SOPS-encrypted `values/<component>/secrets.<environment>.yaml`;
 - an environment-specific rule in `.sops.yaml`.
 
-Each data store and cert-manager is installed as its upstream operator
-chart plus a Bud `*-resources` chart from `registry.bud.studio/charts`, and
-the Keycloak operator from the upstream `keycloak-k8s-resources`
-kustomization. The resources Application keeps the component's name and Helm
+Each data store, cert-manager, Kyverno and OpenSandbox is installed as its
+upstream operator chart plus a Bud `*-resources` chart from
+`registry.bud.studio/charts`. The Keycloak operator comes from the upstream
+`keycloak-k8s-resources` kustomization and OpenSandbox from its Git release
+tag, since it publishes no Helm repository. The resources Application keeps the component's name and Helm
 release.
 
 OpenSandbox is included by default. Self-signed and imported internal-CA

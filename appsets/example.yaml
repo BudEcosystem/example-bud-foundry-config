@@ -108,12 +108,22 @@ spec:
             releaseName: kyverno
             gitPath: ""
             manifests: false
-            repoURL: registry.bud.studio/charts
+            repoURL: https://kyverno.github.io/kyverno
             chart: kyverno
-            targetRevision: "0.0.5"
+            targetRevision: "3.8.2"
             valueFiles:
-              - "$values/values/kyverno/values.inject-ca.yaml"
+              - "$values/values/kyverno/values.yaml"
               - "$values/values/kyverno/values.budruntime.yaml"
+          - name: kyverno-resources
+            namespace: kyverno
+            releaseName: kyverno
+            gitPath: ""
+            manifests: false
+            repoURL: registry.bud.studio/charts
+            chart: kyverno-resources
+            targetRevision: "0.1.0"
+            valueFiles:
+              - "$values/values/kyverno-resources/values.inject-ca.yaml"
           - name: clickhouse-operator
             namespace: clickhouse
             releaseName: clickhouse-operator
@@ -223,16 +233,27 @@ spec:
               - "example.minimal.yaml"
               - "$values/values/bud/values.example.yaml"
               - "$values/values/bud/secrets.example.yaml"
-          - name: opensandbox
+          - name: opensandbox-resources
             namespace: opensandbox-system
-            releaseName: opensandbox
+            releaseName: opensandbox-system
             gitPath: ""
             manifests: false
             repoURL: registry.bud.studio/charts
-            chart: opensandbox
-            targetRevision: "0.0.3"
+            chart: opensandbox-resources
+            targetRevision: "0.1.0"
             valueFiles:
-              - "example.minimal.yaml"
+              - "$values/values/opensandbox-resources/secrets.example.yaml"
+          - name: opensandbox
+            namespace: opensandbox-system
+            releaseName: opensandbox-system
+            gitPath: kubernetes/charts/opensandbox
+            manifests: false
+            gitRepoURL: https://github.com/opensandbox-group/OpenSandbox.git
+            gitRevision: "helm/opensandbox/0.2.2"
+            valueFiles:
+              - "$values/values/opensandbox/values.budruntime.yaml"
+              - "$values/values/opensandbox/values.minimal.yaml"
+              - "$values/values/opensandbox/secrets.example.yaml"
   template:
     metadata:
       name: "bud-{{.name}}"
